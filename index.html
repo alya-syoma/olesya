@@ -108,6 +108,8 @@ section{position:relative;padding-block:clamp(44px,6vw,80px)}
 .feat{display:flex;align-items:center;gap:12px;text-align:left}
 .feat .dot{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}
 .feat .dot svg{width:22px;height:22px}
+.feat .ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:no-preference){.feat:hover .ic{animation:spin .8s ease-in-out}}
 .feat b{display:block;font-weight:900;font-size:20px;line-height:1}
 .feat span{font-size:13.5px;color:var(--muted)}
 .float{position:absolute;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 18px 40px -20px #271F3A80}
@@ -412,9 +414,9 @@ details[open] .pm{transform:rotate(45deg)}
       <a class="btn btn-line" href="#test">Узнать свой уровень</a>
     </div>
     <div class="feats">
-      <div class="feat"><span class="dot" style="background:var(--pink-soft);color:var(--pink)"><svg class="s" viewBox="0 0 100 100"><use href="#cat"/></svg></span><span><b>10 лет</b><span>преподаю</span></span></div>
-      <div class="feat"><span class="dot" style="background:var(--mint-soft);color:#22B36B"><svg class="s" viewBox="0 0 100 100"><use href="#note"/></svg></span><span><b>5 стран</b><span>где живут ученики</span></span></div>
-      <div class="feat"><span class="dot" style="background:var(--lilac-soft);color:var(--lilac)"><svg class="s" viewBox="0 0 100 100"><use href="#heart"/></svg></span><span><b>20 минут</b><span>бесплатный созвон</span></span></div>
+      <div class="feat"><span class="dot" style="background:var(--pink-soft);color:var(--pink-strong)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5 12 4.5l10 5-10 5Z"/><path d="M6 11.8V16c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.2"/><path d="M22 9.5v5.5"/></svg></span><span><b>10 лет</b><span>преподаю</span></span></div>
+      <div class="feat"><span class="dot" style="background:var(--mint-soft);color:#22B36B"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19M4.2 7h15.6M4.2 17h15.6"/></svg></span><span><b>5 стран</b><span>где живут ученики</span></span></div>
+      <div class="feat"><span class="dot" style="background:var(--lilac-soft);color:#5B5BE0"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8.5"/><path d="M12 8.5V13l3 2M9.5 2.5h5M19 5l1.5 1.5"/></svg></span><span><b>20 минут</b><span>бесплатный созвон</span></span></div>
     </div>
   </div>
 
