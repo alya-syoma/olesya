@@ -115,18 +115,26 @@ section{position:relative;padding-block:clamp(44px,6vw,80px)}
 .feat span{font-size:13.5px;color:var(--muted)}
 .float{position:absolute;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 18px 40px -20px #271F3A80}
 .float img{width:100%;height:100%;object-fit:cover}
+.wcard{position:absolute;left:0;top:70px;width:220px;background:#fff;border:2px solid var(--line);border-radius:24px;padding:16px 18px 18px;text-align:left;
+  box-shadow:0 18px 40px -24px #271F3A80;transform:rotate(-4deg);display:flex;flex-direction:column;gap:10px;perspective:600px}
+.wc-label{align-self:flex-start;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;padding:4px 10px;border-radius:99px;background:var(--pink-soft);color:var(--pink-strong)}
+.wc-in{display:flex;flex-direction:column;gap:2px;transition:transform .35s ease,opacity .35s ease;transform-origin:50% 0}
+.wc-in.flip{transform:rotateX(80deg);opacity:0}
+.wc-in b{font-size:26px;font-weight:900;line-height:1.1;color:var(--ink)}
+.wc-tr{font-size:13px;color:var(--muted)}
+.wc-ru{font-family:var(--hand);font-size:24px;color:#4646C9;line-height:1.1;margin-top:4px}
 .f1{width:150px;height:150px;left:0;top:70px;background:var(--mint)}
 .f1 img{object-position:50% 40%}
-.f2{width:190px;height:190px;right:0;top:30px;background:var(--pink-soft)}
+.f2{width:260px;height:260px;right:0;top:16px;background:var(--pink-soft);border-width:7px}
 .f2 img{object-position:50% 30%}
 .f2 span{font-weight:900;font-size:40px;color:#ffffffcc}
 .f2 i{position:absolute;bottom:22px;font-style:normal;font-size:11px;color:#fff;font-weight:700}
 .note{position:absolute;font-family:var(--hand);font-size:26px;color:var(--pink-strong);transform:rotate(-8deg)}
-.n1{left:20px;top:240px}
-.n2{right:10px;top:230px;transform:rotate(7deg);color:var(--lilac)}
+.n1{left:36px;top:250px}
+.n2{right:20px;top:292px;transform:rotate(7deg);color:var(--lilac)}
 .sh{position:absolute;pointer-events:none}
-.sh1{width:38px;left:170px;top:40px;color:var(--butter)}
-.sh2{width:46px;right:190px;top:200px;color:var(--mint)}
+.sh1{width:34px;left:250px;top:20px;color:var(--butter)}
+.sh2{width:44px;right:262px;top:240px;color:var(--mint)}
 @media (prefers-reduced-motion:no-preference){
   .float{animation:bob 6s ease-in-out infinite}.f2{animation-delay:1.2s}
   .sh1{animation:spin 12s linear infinite}.sh2{animation:bob 5s ease-in-out infinite}
@@ -367,11 +375,12 @@ details[open] .pm{transform:rotate(45deg)}
   .pains{grid-template-columns:repeat(2,1fr)}
   .steps,.prices{grid-template-columns:repeat(2,1fr)}
   .step::after{display:none}
-  .float,.note,svg.sh{display:none}
+  .float,.note,svg.sh,.wcard{display:none}
   .hero .hero-photos{display:flex}
   .ph-wrap{max-width:460px}
 }
 .hero-photos{display:none;gap:12px;justify-content:center;align-items:center}
+.hero-photos .hp.hp-big{width:150px;height:150px;border-width:5px}
 .hero-photos .hp{width:84px;height:84px;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 10px 24px -14px #271F3A80}
 .hero-photos .hp img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .hero-photos .hp.ph{background:linear-gradient(140deg,var(--pink),var(--lilac));display:grid;place-items:center;font-weight:900;color:#fff}
@@ -419,14 +428,14 @@ details[open] .pm{transform:rotate(45deg)}
 <main class="wrap">
 
   <div class="hero" id="hero">
-    <div class="float f1"><img src="work.jpg" alt="Олеся на онлайн-занятии" width="960" height="1280"></div>
+    <div class="wcard" aria-live="off"><span class="wc-label">Word of the day</span><div class="wc-in" id="wcIn"><b id="wcWord">confident</b><span class="wc-tr" id="wcTr">[ˈkɒnfɪdənt]</span><span class="wc-ru" id="wcRu">уверенный</span></div></div>
     <div class="float f2"><img src="portrait.jpg" alt="Олеся Суворова" width="640" height="640"></div>
     <span class="note n1">Hello!</span>
     <span class="note n2">Let's talk</span>
     <svg class="s sh sh1" viewBox="0 0 100 100"><use href="#heart"/></svg>
     <svg class="s sh sh2" viewBox="0 0 100 100"><use href="#mug"/></svg>
 
-    <div class="hero-photos"><div class="hp"><img src="work.jpg" alt="" width="960" height="1280"></div><span class="hand">Hello!</span><div class="hp"><img src="portrait.jpg" alt="Олеся Суворова" width="640" height="640"></div></div>
+    <div class="hero-photos"><span class="hand">Hello!</span><div class="hp hp-big"><img src="portrait.jpg" alt="Олеся Суворова" width="640" height="640"></div></div>
 
     <h1>Английский, <span class="ico chev c-mint"><svg class="s" viewBox="0 0 100 100"><use href="#bubble"/></svg></span> на котором <span class="pk">хочется</span> <span class="ico flw c-lilac"><svg class="s" viewBox="0 0 100 100"><use href="#cat"/></svg></span> говорить</h1>
     <p class="lead">Помогаю взрослым заговорить без страха ошибок, понимать фильмы и песни в оригинале и свободно пользоваться языком в обычной жизни.</p>
@@ -666,6 +675,13 @@ details[open] .pm{transform:rotate(45deg)}
   function onScroll(){const y=document.documentElement.scrollTop;top.classList.toggle('scrolled',y>10);toTop.classList.toggle('show',y>innerHeight*0.8);
     if(top.classList.contains('menu-open')&&Math.abs(y-(top._y||0))>60)setMenu(false);}
   addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // word of the day card
+  const words=[["confident","[ˈkɒnfɪdənt]","уверенный"],["fluent","[ˈfluːənt]","свободный (о речи)"],["brave","[breɪv]","смелый"],["cozy","[ˈkəʊzi]","уютный"],["breakthrough","[ˈbreɪkθruː]","прорыв"]];
+  const wcIn=document.getElementById('wcIn');let wi=0;
+  if(wcIn&&!reduce)setInterval(()=>{wcIn.classList.add('flip');setTimeout(()=>{wi=(wi+1)%words.length;
+    document.getElementById('wcWord').textContent=words[wi][0];document.getElementById('wcTr').textContent=words[wi][1];document.getElementById('wcRu').textContent=words[wi][2];
+    wcIn.classList.remove('flip');},350);},3200);
 
   // footer shape strip
   const shapes=[['bubble','var(--mint)'],['cat','var(--pink)'],['note','var(--butter)'],['film','var(--lilac)'],['heart','var(--pink)'],['mug','var(--mint)'],['bubble','var(--butter)'],['note','var(--lilac)']];
