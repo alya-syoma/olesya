@@ -6,6 +6,7 @@
 <style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}</style>
 <title>Олеся Суворова · английский онлайн</title>
 <meta name="description" content="Онлайн-занятия по английскому и русскому языку с Олесей Суворовой: индивидуально, в паре и в мини-группе. Бесплатное знакомство 20 минут.">
+<meta property="og:image" content="portrait.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=Caveat:wght@600;700&display=swap">
 <style>
@@ -116,7 +117,8 @@ section{position:relative;padding-block:clamp(44px,6vw,80px)}
 .float img{width:100%;height:100%;object-fit:cover}
 .f1{width:150px;height:150px;left:0;top:70px;background:var(--mint)}
 .f1 img{object-position:50% 40%}
-.f2{width:170px;height:170px;right:0;top:40px;background:linear-gradient(140deg,var(--pink),var(--lilac));display:grid;place-items:center}
+.f2{width:190px;height:190px;right:0;top:30px;background:var(--pink-soft)}
+.f2 img{object-position:50% 30%}
 .f2 span{font-weight:900;font-size:40px;color:#ffffffcc}
 .f2 i{position:absolute;bottom:22px;font-style:normal;font-size:11px;color:#fff;font-weight:700}
 .note{position:absolute;font-family:var(--hand);font-size:26px;color:var(--pink-strong);transform:rotate(-8deg)}
@@ -287,10 +289,21 @@ section{position:relative;padding-block:clamp(44px,6vw,80px)}
 .ru-item p{color:var(--muted);font-size:15px}
 
 /* reviews */
-.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.review{border-radius:26px;padding:28px;min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;color:var(--muted);border:2px dashed var(--line)}
-.review svg{width:44px;color:var(--pink)}
-.review:nth-child(2) svg{color:var(--mint)}.review:nth-child(3) svg{color:var(--lilac)}
+.reviews{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:stretch}
+.rv{margin:0;position:relative;border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:14px;min-width:0;overflow:hidden}
+.rv .src{align-self:flex-start;font-size:11.5px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;padding:5px 12px;border-radius:99px;background:#fff}
+.rv blockquote{margin:0}
+.rv-story{background:var(--lilac-soft)}
+.rv-story blockquote{display:flex;flex-direction:column;gap:12px;font-size:16.5px;line-height:1.6;position:relative;z-index:1}
+.rv-story mark{background:linear-gradient(transparent 55%,var(--butter) 55%);color:inherit;font-weight:700}
+.rv-ico{position:absolute;right:-18px;bottom:-18px;width:120px;color:var(--lilac);opacity:.35}
+.rv-col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.rv-chat{background:var(--pink-soft);flex:1;justify-content:center}
+.rv-chat.rv-mint{background:var(--mint-soft)}
+.bubble{position:relative;align-self:flex-start;background:#fff;border-radius:22px 22px 22px 6px;padding:14px 18px 22px;font-size:16px;line-height:1.5;box-shadow:0 10px 24px -18px #271F3A;max-width:100%}
+.bubble .time{position:absolute;right:14px;bottom:6px;font-size:11.5px;color:var(--muted)}
+.rv-chat figcaption{font-size:14px;color:var(--muted);font-style:italic}
+@media (max-width:980px){.reviews{grid-template-columns:1fr}}
 
 /* faq */
 .faq{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
@@ -385,12 +398,11 @@ details[open] .pm{transform:rotate(45deg)}
   <symbol id="quote" viewBox="0 0 100 80"><path d="M0 80V44C0 18 14 3 40 0v16C26 20 21 28 21 40h19v40Zm56 0V44C56 18 70 3 96 0v16C82 20 77 28 77 40h19v40Z"/></symbol>
 </svg>
 
-<div class="draft">Черновик · портрет, отзывы и ссылки появятся после уточнений</div>
 
 <header class="top" id="top">
   <a class="logo" href="#hero"><svg class="s mark" viewBox="0 0 100 100"><use href="#bubble"/></svg><span><b>Олеся Суворова</b><small>преподаватель языков</small></span></a>
   <nav class="nav" id="nav" aria-label="Разделы">
-    <a href="#about">Обо мне</a><a href="#how">Занятия</a><a href="#test">Тест</a><a href="#prices">Цены</a><a href="#russian">Русский</a><a href="#faq">Вопросы</a>
+    <a href="#about">Обо мне</a><a href="#reviews">Отзывы</a><a href="#test">Тест</a><a href="#prices">Цены</a><a href="#russian">Русский</a><a href="#faq">Вопросы</a>
   </nav>
   <div class="right">
     <a class="btn btn-pink" href="https://t.me/olesuv" target="_blank" rel="noopener"><span class="t">Написать в </span>Telegram</a>
@@ -402,13 +414,13 @@ details[open] .pm{transform:rotate(45deg)}
 
   <div class="hero" id="hero">
     <div class="float f1"><img src="work.jpg" alt="Олеся на онлайн-занятии" width="960" height="1280"></div>
-    <div class="float f2" aria-label="Здесь будет портрет"><span>ОС</span><i>портрет</i></div>
+    <div class="float f2"><img src="portrait.jpg" alt="Олеся Суворова" width="640" height="640"></div>
     <span class="note n1">Hello!</span>
     <span class="note n2">Let's talk</span>
     <svg class="s sh sh1" viewBox="0 0 100 100"><use href="#heart"/></svg>
     <svg class="s sh sh2" viewBox="0 0 100 100"><use href="#mug"/></svg>
 
-    <div class="hero-photos"><div class="hp"><img src="work.jpg" alt="" width="960" height="1280"></div><span class="hand">Hello!</span><div class="hp ph">ОС</div></div>
+    <div class="hero-photos"><div class="hp"><img src="work.jpg" alt="" width="960" height="1280"></div><span class="hand">Hello!</span><div class="hp"><img src="portrait.jpg" alt="Олеся Суворова" width="640" height="640"></div></div>
 
     <h1>Английский, <span class="ico chev c-mint"><svg class="s" viewBox="0 0 100 100"><use href="#bubble"/></svg></span> на котором <span class="pk">хочется</span> <span class="ico flw c-lilac"><svg class="s" viewBox="0 0 100 100"><use href="#cat"/></svg></span> говорить</h1>
     <p class="lead">Помогаю взрослым заговорить без страха ошибок, понимать фильмы и песни в оригинале и свободно пользоваться языком в обычной жизни.</p>
@@ -560,9 +572,26 @@ details[open] .pm{transform:rotate(45deg)}
       <h2>Что говорят ученики</h2>
     </div>
     <div class="reviews">
-      <div class="review reveal"><svg class="s" viewBox="0 0 100 80"><use href="#quote"/></svg>Здесь будет скриншот отзыва</div>
-      <div class="review reveal"><svg class="s" viewBox="0 0 100 80"><use href="#quote"/></svg>Здесь будет скриншот отзыва</div>
-      <div class="review reveal"><svg class="s" viewBox="0 0 100 80"><use href="#quote"/></svg>Здесь будет скриншот отзыва</div>
+      <figure class="rv rv-story reveal">
+        <span class="src">Отзыв в сторис · Instagram</span>
+        <blockquote>
+          <p>Я&nbsp;давно хотела рассказать вам об одном человеке, кто супер помог мне сдвинуться с&nbsp;«мёртвой точки» и&nbsp;повысить уровень английского. Мы занимаемся с&nbsp;конца ноября стабильно по&nbsp;2&nbsp;раза в&nbsp;неделю, в&nbsp;праздники занимались больше.</p>
+          <p>Залог успеха&nbsp;— стабильность. Да, но для меня было важно найти человека, <mark>с&nbsp;кем было бы интересно заниматься</mark> и&nbsp;с&nbsp;кем можно постоянно разговаривать на&nbsp;английском. И&nbsp;я&nbsp;нашла Олесю! Я&nbsp;просто обожаю наши уроки! Мы говорим в&nbsp;аудио и&nbsp;кружочках в&nbsp;Telegram на&nbsp;английском, я&nbsp;жду наши уроки и&nbsp;домашку!</p>
+          <p>От преподавателя очень многое зависит, и&nbsp;когда человек любит то, чем занимается, <mark>он может «влюбить» других людей</mark>&nbsp;🤗</p>
+        </blockquote>
+        <svg class="s rv-ico" viewBox="0 0 100 100" aria-hidden="true"><use href="#heart"/></svg>
+      </figure>
+      <div class="rv-col">
+        <figure class="rv rv-chat reveal">
+          <span class="src">Telegram</span>
+          <blockquote class="bubble"><p>Thank you for the lesson! It makes me feel happy 😊</p><span class="time">13:13</span></blockquote>
+          <figcaption>«Спасибо за урок! Мне от него так радостно»</figcaption>
+        </figure>
+        <figure class="rv rv-chat rv-mint reveal">
+          <span class="src">Telegram</span>
+          <blockquote class="bubble"><p>Забыла написать&nbsp;— спасибо за сегодняшнее занятие! Я&nbsp;прям почувствовала себя гораздо увереннее, когда мы переводили предложения с&nbsp;русского. Думаю, мне правда очень помогает разбор грамматики&nbsp;🙏</p><span class="time">12:59</span></blockquote>
+        </figure>
+      </div>
     </div>
   </section>
 
