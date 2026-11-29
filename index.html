@@ -303,16 +303,13 @@ section{position:relative;padding-block:clamp(44px,6vw,80px)}
 .bubble{position:relative;align-self:flex-start;background:#fff;border-radius:22px 22px 22px 6px;padding:14px 18px 22px;font-size:16px;line-height:1.5;box-shadow:0 10px 24px -18px #271F3A;max-width:100%}
 .bubble .time{position:absolute;right:14px;bottom:6px;font-size:11.5px;color:var(--muted)}
 .rv-chat figcaption{font-size:14px;color:var(--muted);font-style:italic}
-.rv-story2{grid-column:1/-1;background:var(--butter-soft);display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:center}
-.rv2-text{display:flex;flex-direction:column;gap:14px;min-width:0}
-.rv2-text blockquote{font-size:16.5px;line-height:1.6}
-.rv2-out{font-size:16.5px;line-height:1.6}
-.rv2-out mark{background:linear-gradient(transparent 55%,#FFC2E0 55%);color:inherit;font-weight:800}
-.rv2-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;min-width:0}
-.rv2-list li{background:#fff;border-radius:18px;padding:14px 16px;font-size:15px;line-height:1.45;display:flex;flex-direction:column;gap:4px}
-.rv2-list b{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--pink-strong)}
-.rv2-list li:nth-child(2) b{color:#147A47}.rv2-list li:nth-child(3) b{color:#4646C9}
-@media (max-width:980px){.reviews,.rv-story2{grid-template-columns:1fr}}
+.rv-story2{grid-column:1/-1;background:var(--butter-soft)}
+.rv-story2 blockquote{display:flex;flex-direction:column;gap:12px;font-size:16.5px;line-height:1.6;max-width:78ch}
+.rv-story2 ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.rv-story2 li{position:relative;padding-left:22px}
+.rv-story2 li::before{content:"";position:absolute;left:4px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--pink)}
+.rv-story2 mark{background:linear-gradient(transparent 55%,#FFC2E0 55%);color:inherit;font-weight:800}
+@media (max-width:980px){.reviews{grid-template-columns:1fr}}
 
 /* faq */
 .faq{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
@@ -582,7 +579,6 @@ details[open] .pm{transform:rotate(45deg)}
     </div>
     <div class="reviews">
       <figure class="rv rv-story reveal">
-        <span class="src">Отзыв в сторис · Instagram</span>
         <blockquote>
           <p>Я&nbsp;давно хотела рассказать вам об одном человеке, кто супер помог мне сдвинуться с&nbsp;«мёртвой точки» и&nbsp;повысить уровень английского. Мы занимаемся с&nbsp;конца ноября стабильно по&nbsp;2&nbsp;раза в&nbsp;неделю, в&nbsp;праздники занимались больше.</p>
           <p>Залог успеха&nbsp;— стабильность. Да, но для меня было важно найти человека, <mark>с&nbsp;кем было бы интересно заниматься</mark> и&nbsp;с&nbsp;кем можно постоянно разговаривать на&nbsp;английском. И&nbsp;я&nbsp;нашла Олесю! Я&nbsp;просто обожаю наши уроки! Мы говорим в&nbsp;аудио и&nbsp;кружочках в&nbsp;Telegram на&nbsp;английском, я&nbsp;жду наши уроки и&nbsp;домашку!</p>
@@ -592,28 +588,24 @@ details[open] .pm{transform:rotate(45deg)}
       </figure>
       <div class="rv-col">
         <figure class="rv rv-chat reveal">
-          <span class="src">Telegram</span>
           <blockquote class="bubble"><p>Thank you for the lesson! It makes me feel happy 😊</p><span class="time">13:13</span></blockquote>
           <figcaption>«Спасибо за урок! Мне от него так радостно»</figcaption>
         </figure>
         <figure class="rv rv-chat rv-mint reveal">
-          <span class="src">Telegram</span>
           <blockquote class="bubble"><p>Забыла написать&nbsp;— спасибо за сегодняшнее занятие! Я&nbsp;прям почувствовала себя гораздо увереннее, когда мы переводили предложения с&nbsp;русского. Думаю, мне правда очень помогает разбор грамматики&nbsp;🙏</p><span class="time">12:59</span></blockquote>
         </figure>
       </div>
       <figure class="rv rv-story2 reveal">
-        <div class="rv2-text">
-          <span class="src">Отзыв в сторис · Instagram</span>
-          <blockquote>
-            <p>Я&nbsp;часто считала, что мой английский недостаточно хорош, чтобы свободно общаться. Этот барьер благодаря месяцам жизни в&nbsp;другой стране и&nbsp;изучению постепенно уходит. А&nbsp;сейчас:</p>
-          </blockquote>
-          <p class="rv2-out"><mark>Считаю, что сейчас мне ничего не страшно и&nbsp;я&nbsp;готова говорить со&nbsp;всеми иностранцами.</mark> Спасибо, Олеся, ты вложила в&nbsp;меня много знаний!!</p>
-        </div>
-        <ul class="rv2-list">
-          <li><b>Полиция</b>разговаривала с&nbsp;сотрудниками тайской полиции, пытаясь помочь человеку выбраться из&nbsp;тюрьмы</li>
-          <li><b>Авария</b>решала вопрос с&nbsp;аварией прямо на&nbsp;месте, чтобы финны оплатили ремонт байка</li>
-          <li><b>Аэропорт</b>уговаривала сотрудницу аэропорта пустить меня на&nbsp;рейс и&nbsp;бегала по&nbsp;терминалу в&nbsp;поисках другого</li>
-        </ul>
+        <blockquote>
+          <p>Могу выделить то, что часто я считаю, что мой английский недостаточно хорош, чтобы свободно общаться. Этот барьер благодаря месяцам жизни в&nbsp;другой стране и&nbsp;изучению постепенно уходит. Но сейчас:</p>
+          <ul>
+            <li>я&nbsp;разговаривала с&nbsp;сотрудниками тайской полиции и&nbsp;пыталась что-то сделать, чтобы вытащить человека из&nbsp;тюрьмы,</li>
+            <li>решала вопрос закрытия аварии на&nbsp;месте, чтобы финны оплатили ремонт байка,</li>
+            <li>умоляла сотрудницу аэропорта пустить меня на&nbsp;рейс и&nbsp;бегала по&nbsp;терминалу в&nbsp;поисках другого.</li>
+          </ul>
+          <p><mark>Считаю, что сейчас мне ничего не страшно и&nbsp;я&nbsp;готова говорить со&nbsp;всеми иностранцами.</mark></p>
+          <p>Спасибо, Олеся, ты вложила в&nbsp;меня много знаний!!</p>
+        </blockquote>
       </figure>
     </div>
   </section>
